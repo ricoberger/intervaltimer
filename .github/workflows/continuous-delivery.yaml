@@ -3,36 +3,19 @@ name: Continuous Delivery
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+    tags:
+      - v*
 
 jobs:
-  ios:
-    name: iOS
-    runs-on: macos-latest
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+      - name: Release
+        uses: softprops/action-gh-release@v3
         with:
-          flutter-version-file: pubspec.yaml
-          channel: "stable"
-          cache: true
-          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
-          cache-path:
-            "${{ runner.tool_cache }}/flutter/:channel:-:version:-:arch:"
-
-      - name: Install Dependencies
-        run: |
-          flutter pub get
-
-      - name: Build
-        run: |
-          flutter config --enable-ios
-          flutter config --enable-swift-package-manager
-          flutter build ipa --no-codesign
+          generate_release_notes: true
+          make_latest: true
