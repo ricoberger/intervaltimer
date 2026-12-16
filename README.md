@@ -23,8 +23,9 @@ flutter devices
 flutter run --device-id=<DEVICE>
 flutter run --release --device-id=<DEVICE>
 
-# Sort imports
-flutter pub run import_sorter:main
+# Format and sort imports
+dart format lib
+dart fix --apply --code=directives_ordering
 
 # Generate app icons and splash screen
 flutter pub run flutter_launcher_icons:main

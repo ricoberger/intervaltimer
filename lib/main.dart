@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:provider/provider.dart';
-
 import 'package:intervaltimer/timers_list.dart';
 import 'package:intervaltimer/timers_repository.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -19,9 +17,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => TimersRepository()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => TimersRepository())],
       child: MaterialApp(
         title: 'Interval Timer',
         theme: ThemeData(
@@ -45,10 +41,7 @@ class App extends StatelessWidget {
           tooltipTheme: const TooltipThemeData(
             padding: EdgeInsets.all(8),
             preferBelow: false,
-            textStyle: TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-            ),
+            textStyle: TextStyle(color: Colors.white, fontSize: 12),
             decoration: BoxDecoration(
               color: Color(0xff171f2c),
               borderRadius: BorderRadius.all(Radius.circular(4)),

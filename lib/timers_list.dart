@@ -1,12 +1,10 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:provider/provider.dart';
-
 import 'package:intervaltimer/timers_add.dart';
 import 'package:intervaltimer/timers_details.dart';
 import 'package:intervaltimer/timers_repository.dart' as tr;
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class TimersList extends StatefulWidget {
   const TimersList({super.key});
@@ -16,11 +14,7 @@ class TimersList extends StatefulWidget {
 }
 
 class _TimersListState extends State<TimersList> {
-  Widget _proxyDecorator(
-    Widget child,
-    int index,
-    Animation<double> animation,
-  ) {
+  Widget _proxyDecorator(Widget child, int index, Animation<double> animation) {
     return Material(
       elevation: 0,
       color: Colors.transparent,
@@ -48,9 +42,10 @@ class _TimersListState extends State<TimersList> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<tr.TimersRepository>(context, listen: false)
-          .init()
-          .then((_) => FlutterNativeSplash.remove());
+      Provider.of<tr.TimersRepository>(
+        context,
+        listen: false,
+      ).init().then((_) => FlutterNativeSplash.remove());
     });
   }
 
@@ -94,16 +89,13 @@ class _TimersListState extends State<TimersList> {
               shrinkWrap: true,
               buildDefaultDragHandles: false,
               physics: const NeverScrollableScrollPhysics(),
-              onReorder: (int start, int current) {
-                timers.reorder(start, current);
+              onReorderItem: (int oldIndex, int newIndex) {
+                timers.reorder(oldIndex, newIndex);
               },
-              proxyDecorator: (
-                Widget child,
-                int index,
-                Animation<double> animation,
-              ) {
-                return _proxyDecorator(child, index, animation);
-              },
+              proxyDecorator:
+                  (Widget child, int index, Animation<double> animation) {
+                    return _proxyDecorator(child, index, animation);
+                  },
               itemCount: timers.timers.length,
               itemBuilder: (context, index) {
                 return Padding(
@@ -148,8 +140,9 @@ class _TimersListState extends State<TimersList> {
                                 );
                               },
                               backgroundColor: Colors.blue[900]!,
-                              foregroundColor:
-                                  Theme.of(context).colorScheme.onPrimary,
+                              foregroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimary,
                               icon: Icons.edit,
                               label: 'Edit',
                               borderRadius: BorderRadius.zero,
@@ -159,8 +152,9 @@ class _TimersListState extends State<TimersList> {
                                 timers.deleteTimer(index);
                               },
                               backgroundColor: Colors.red[900]!,
-                              foregroundColor:
-                                  Theme.of(context).colorScheme.onPrimary,
+                              foregroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .onPrimary,
                               icon: Icons.delete,
                               label: 'Delete',
                               borderRadius: const BorderRadius.only(

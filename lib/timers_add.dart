@@ -1,17 +1,11 @@
-import 'package:flutter/material.dart';
-
+import 'package:intervaltimer/timers_list.dart';
+import 'package:intervaltimer/timers_repository.dart' as tr;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:intervaltimer/timers_list.dart';
-import 'package:intervaltimer/timers_repository.dart' as tr;
-
 class TimersAdd extends StatefulWidget {
-  const TimersAdd({
-    super.key,
-    this.existingTimerIndex,
-    this.existingTimer,
-  });
+  const TimersAdd({super.key, this.existingTimerIndex, this.existingTimer});
 
   final int? existingTimerIndex;
   final tr.Timer? existingTimer;
@@ -138,11 +132,7 @@ class _TimersAddState extends State<TimersAdd> {
             onPressed: () {
               setState(() {
                 _intervals.add(
-                  tr.Interval(
-                    id: const Uuid().v4(),
-                    name: '',
-                    seconds: 0,
-                  ),
+                  tr.Interval(id: const Uuid().v4(), name: '', seconds: 0),
                 );
               });
             },
@@ -174,14 +164,16 @@ class _TimersAddState extends State<TimersAdd> {
                             style: TextStyle(
                               color: Theme.of(context).colorScheme.onPrimary,
                             ),
-                            cursorColor:
-                                Theme.of(context).colorScheme.onPrimary,
+                            cursorColor: Theme.of(context)
+                                .colorScheme
+                                .onPrimary,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
-                                  color:
-                                      Theme.of(context).colorScheme.onPrimary,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimary,
                                 ),
                               ),
                               labelText: 'Timer Name',
@@ -194,163 +186,160 @@ class _TimersAddState extends State<TimersAdd> {
                       ),
                     ),
                   ),
-                  ...List.generate(
-                    _intervals.length,
-                    (index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: Card(
-                            color: const Color(0xff1b2738),
-                            margin: EdgeInsets.zero,
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                children: [
-                                  TextFormField(
-                                    key: ValueKey(
-                                      'name${_intervals[index].id}',
+                  ...List.generate(_intervals.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Card(
+                          color: const Color(0xff1b2738),
+                          margin: EdgeInsets.zero,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                TextFormField(
+                                  key: ValueKey('name${_intervals[index].id}'),
+                                  initialValue: _intervals[index].name,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      _intervals[index].name = value;
+                                    });
+                                  },
+                                  keyboardType: TextInputType.text,
+                                  autocorrect: false,
+                                  enableSuggestions: false,
+                                  maxLines: 1,
+                                  validator: _validatorRequired,
+                                  style: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
+                                  ),
+                                  cursorColor: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimary,
+                                  decoration: InputDecoration(
+                                    border: const OutlineInputBorder(),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                      ),
                                     ),
-                                    initialValue: _intervals[index].name,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _intervals[index].name = value;
-                                      });
-                                    },
-                                    keyboardType: TextInputType.text,
-                                    autocorrect: false,
-                                    enableSuggestions: false,
-                                    maxLines: 1,
-                                    validator: _validatorRequired,
-                                    style: TextStyle(
+                                    labelText: 'Interval Name',
+                                    labelStyle: TextStyle(
                                       color: Theme.of(context)
                                           .colorScheme
                                           .onPrimary,
                                     ),
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    decoration: InputDecoration(
-                                      border: const OutlineInputBorder(),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary,
-                                        ),
-                                      ),
-                                      labelText: 'Interval Name',
-                                      labelStyle: TextStyle(
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                TextFormField(
+                                  key: ValueKey(
+                                    'seconds${_intervals[index].id}',
+                                  ),
+                                  initialValue: _intervals[index].seconds
+                                      .toString(),
+                                  onChanged: (value) {
+                                    setState(() {
+                                      _intervals[index].seconds = int.parse(
+                                        value,
+                                      );
+                                    });
+                                  },
+                                  keyboardType: TextInputType.number,
+                                  autocorrect: false,
+                                  enableSuggestions: false,
+                                  maxLines: 1,
+                                  validator: _validatorNumber,
+                                  style: TextStyle(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
+                                  ),
+                                  cursorColor: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimary,
+                                  decoration: InputDecoration(
+                                    border: const OutlineInputBorder(),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderSide: BorderSide(
                                         color: Theme.of(context)
                                             .colorScheme
                                             .onPrimary,
                                       ),
                                     ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  TextFormField(
-                                    key: ValueKey(
-                                      'seconds${_intervals[index].id}',
-                                    ),
-                                    initialValue:
-                                        _intervals[index].seconds.toString(),
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _intervals[index].seconds =
-                                            int.parse(value);
-                                      });
-                                    },
-                                    keyboardType: TextInputType.number,
-                                    autocorrect: false,
-                                    enableSuggestions: false,
-                                    maxLines: 1,
-                                    validator: _validatorNumber,
-                                    style: TextStyle(
+                                    labelText: 'Duration',
+                                    labelStyle: TextStyle(
                                       color: Theme.of(context)
                                           .colorScheme
                                           .onPrimary,
                                     ),
-                                    cursorColor:
-                                        Theme.of(context).colorScheme.onPrimary,
-                                    decoration: InputDecoration(
-                                      border: const OutlineInputBorder(),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onPrimary,
-                                        ),
-                                      ),
-                                      labelText: 'Duration',
-                                      labelStyle: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onPrimary,
-                                      ),
-                                      suffixText: 'Seconds',
-                                      suffixStyle: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .onPrimary,
-                                      ),
+                                    suffixText: 'Seconds',
+                                    suffixStyle: TextStyle(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onPrimary,
                                     ),
                                   ),
-                                  const SizedBox(height: 16),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      IconButton(
-                                        onPressed: index == 0
-                                            ? null
-                                            : () {
-                                                final intervals = _intervals;
-                                                final tmp = intervals[index];
-                                                intervals[index] =
-                                                    intervals[index - 1];
-                                                intervals[index - 1] = tmp;
+                                ),
+                                const SizedBox(height: 16),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    IconButton(
+                                      onPressed: index == 0
+                                          ? null
+                                          : () {
+                                              final intervals = _intervals;
+                                              final tmp = intervals[index];
+                                              intervals[index] =
+                                                  intervals[index - 1];
+                                              intervals[index - 1] = tmp;
 
-                                                setState(() {
-                                                  _intervals = intervals;
-                                                });
-                                              },
-                                        icon: const Icon(Icons.arrow_upward),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          setState(() {
-                                            _intervals.removeAt(index);
-                                          });
-                                        },
-                                        icon: const Icon(Icons.delete),
-                                      ),
-                                      IconButton(
-                                        onPressed: index ==
-                                                _intervals.length - 1
-                                            ? null
-                                            : () {
-                                                final intervals = _intervals;
-                                                final tmp = intervals[index];
-                                                intervals[index] =
-                                                    intervals[index + 1];
-                                                intervals[index + 1] = tmp;
+                                              setState(() {
+                                                _intervals = intervals;
+                                              });
+                                            },
+                                      icon: const Icon(Icons.arrow_upward),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          _intervals.removeAt(index);
+                                        });
+                                      },
+                                      icon: const Icon(Icons.delete),
+                                    ),
+                                    IconButton(
+                                      onPressed: index == _intervals.length - 1
+                                          ? null
+                                          : () {
+                                              final intervals = _intervals;
+                                              final tmp = intervals[index];
+                                              intervals[index] =
+                                                  intervals[index + 1];
+                                              intervals[index + 1] = tmp;
 
-                                                setState(() {
-                                                  _intervals = intervals;
-                                                });
-                                              },
-                                        icon: const Icon(Icons.arrow_downward),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
+                                              setState(() {
+                                                _intervals = intervals;
+                                              });
+                                            },
+                                      icon: const Icon(Icons.arrow_downward),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  }),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xff1b2738),
