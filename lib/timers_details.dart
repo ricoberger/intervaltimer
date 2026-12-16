@@ -1,11 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:audioplayers/audioplayers.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
-
 import 'package:intervaltimer/timers_repository.dart' as tr;
+import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 class TimersDetails extends StatefulWidget {
   const TimersDetails({super.key, required this.timer});
@@ -165,9 +163,9 @@ class _TimersDetailsState extends State<TimersDetails> {
                                 child: Text(
                                   widget.timer.intervals[index].name,
                                   style: TextStyle(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onPrimary,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -180,9 +178,9 @@ class _TimersDetailsState extends State<TimersDetails> {
                                   ),
                                 ),
                                 style: TextStyle(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onPrimary,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimary,
                                 ),
                               ),
                             ],

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 String printDuration(Duration duration) {
@@ -18,11 +17,7 @@ class Timer {
   String name;
   List<Interval> intervals;
 
-  Timer({
-    required this.id,
-    required this.name,
-    required this.intervals,
-  });
+  Timer({required this.id, required this.name, required this.intervals});
 
   factory Timer.fromJson(Map<String, dynamic> data) {
     return Timer(
@@ -50,11 +45,7 @@ class Interval {
   String name;
   int seconds;
 
-  Interval({
-    required this.id,
-    required this.name,
-    required this.seconds,
-  });
+  Interval({required this.id, required this.name, required this.seconds});
 
   factory Interval.fromJson(Map<String, dynamic> data) {
     return Interval(
@@ -65,11 +56,7 @@ class Interval {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'seconds': seconds,
-    };
+    return {'id': id, 'name': name, 'seconds': seconds};
   }
 }
 
@@ -83,8 +70,9 @@ class TimersRepository with ChangeNotifier {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final String? timers = prefs.getString('timers');
       if (timers != null) {
-        _timers =
-            List<Timer>.from(json.decode(timers).map((v) => Timer.fromJson(v)));
+        _timers = List<Timer>.from(
+          json.decode(timers).map((v) => Timer.fromJson(v)),
+        );
       }
       notifyListeners();
     } catch (err) {
@@ -124,24 +112,9 @@ class TimersRepository with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> reorder(int start, int current) async {
-    if (start < current) {
-      int end = current - 1;
-      Timer startItem = _timers[start];
-      int i = 0;
-      int local = start;
-      do {
-        _timers[local] = _timers[++local];
-        i++;
-      } while (i < end - start);
-      _timers[end] = startItem;
-    } else if (start > current) {
-      Timer startItem = _timers[start];
-      for (int i = start; i > current; i--) {
-        _timers[i] = _timers[i - 1];
-      }
-      _timers[current] = startItem;
-    }
+  Future<void> reorder(int oldIndex, int newIndex) async {
+    final Timer item = _timers.removeAt(oldIndex);
+    _timers.insert(newIndex, item);
 
     await _save();
     notifyListeners();
